@@ -1,6 +1,17 @@
 import satori from 'satori';
 import { html } from 'satori-html';
 import { Resvg } from '@resvg/resvg-js';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// ---- Settings you can change ----
+const NAME = 'David Rafalski';
+const TOP_COLOR = '#24446f';    // background, top left
+const BOTTOM_COLOR = '#16233f'; // background, bottom right
+const ACCENT = '#60a5fa';   // ringdown color
+const CYCLES = 5;           // how many swings before the curve reaches the edge
+const DECAY = 3.4;          // higher = settles sooner
+const HEIGHT = 150;         // height of the first swing (px)
 
 async function loadGoogleFont(font: string, text: string) {
     const API = `https://fonts.googleapis.com/css2?family=${font}&text=${encodeURIComponent(text)}`;
@@ -13,58 +24,61 @@ async function loadGoogleFont(font: string, text: string) {
     return res.arrayBuffer();
 }
 
+// A damped oscillation, drawn from the left margin to the right edge
+function ringdown() {
+    const left = 80, right = 1210, middle = 485, steps = 400;
+    let path = '';
+    for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const y = middle - HEIGHT * Math.exp(-DECAY * t) * Math.sin(2 * Math.PI * CYCLES * t);
+        path += `${i ? 'L' : 'M'}${(left + (right - left) * t).toFixed(1)} ${y.toFixed(1)}`;
+    }
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+        <path d="M0 ${middle}H1200" stroke="#64748b" stroke-width="2" stroke-dasharray="4 12"/>
+        <path d="${path}" fill="none" stroke="${ACCENT}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+    return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+}
+
+const curve = ringdown();
+const logo = `data:image/svg+xml;base64,${readFileSync(resolve('public/logo.svg')).toString('base64')}`;
+
 export async function generateOgImage(title: string, subtitle: string) {
-    const textToLoad = title + subtitle + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    const fontDataRegular = await loadGoogleFont("Inter", textToLoad);
-    const fontDataBold = await loadGoogleFont("Inter:wght@700", textToLoad);
+    const textToLoad = title + subtitle + NAME + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 -…";
+    const interBold = await loadGoogleFont("Inter:wght@700", textToLoad);
+    const serifBold = await loadGoogleFont("Source+Serif+4:wght@700", textToLoad);
+
+    // Longer titles get smaller text so they always fit on two lines
+    const size = title.length <= 24 ? 88 : title.length <= 48 ? 68 : 54;
+    const shown = title.length > 80 ? title.slice(0, 77).trimEnd() + '…' : title;
+    const label = subtitle === NAME ? 'E-Portfolio' : subtitle;
 
     const markup = html`
-        <div style="background-color: #0f172a; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; font-family: 'Inter';">
-            
-            <div style="display: flex; position: absolute; top: -150px; right: -50px; width: 600px; height: 600px; background-image: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(49, 46, 129, 0)); border-radius: 50%;"></div>
-            <div style="display: flex; position: absolute; bottom: -150px; left: -50px; width: 600px; height: 600px; background-image: linear-gradient(45deg, rgba(167, 139, 250, 0.4), rgba(88, 28, 135, 0)); border-radius: 50%;"></div>
-
-            <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 80px; width: 100%; height: 100%;">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-                    <div style="display: flex; align-items: center; padding: 12px 24px; background-color: rgba(255, 255, 255, 0.1); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);">
-                        <span style="color: #ffffff; font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-                            ${subtitle}
-                        </span>
+        <div style="background-image: linear-gradient(135deg, ${TOP_COLOR}, ${BOTTOM_COLOR}); width: 1200px; height: 630px; display: flex; position: relative; font-family: 'Inter';">
+            <img src="${curve}" style="position: absolute; top: 0; left: 0; width: 1200px; height: 630px;" />
+            <div style="display: flex; flex-direction: column; width: 1200px; padding: 60px 80px;">
+                <div style="display: flex; align-items: center;">
+                    <img src="${logo}" style="width: 92px; height: 92px; border-radius: 46px; border: 3px solid ${ACCENT};" />
+                    <div style="display: flex; flex-direction: column; margin-left: 24px;">
+                        <span style="color: #f1f5f9; font-size: 32px; font-weight: 700;">${NAME}</span>
+                        <span style="color: #b6c4d8; font-size: 24px; font-weight: 700; margin-top: 4px;">${label}</span>
                     </div>
                 </div>
-
-                <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 20px;">
-                    <div style="display: flex; color: #ffffff; font-size: 84px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0; max-width: 900px; overflow: hidden; max-height: 280px;">
-                        ${title}
-                    </div>
-                </div>
-
-                <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <span style="color: #94a3b8; font-size: 28px; font-weight: 400;">Academic Portfolio</span>
-                        <span style="color: #cbd5e1; font-size: 32px; font-weight: 700;">David Rafalski</span>
-                    </div>
-                    <div style="display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; background-color: #ffffff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                        </svg>
-                    </div>
+                <div style="display: flex; color: #ffffff; font-family: 'Source Serif 4'; font-size: ${size}px; font-weight: 700; line-height: 1.2; margin-top: 26px; max-width: 1040px;">
+                    ${shown}
                 </div>
             </div>
         </div>
     `;
 
-    const svg = await satori(markup, {
+    const svg = await satori(markup as any, {
         width: 1200,
         height: 630,
         fonts: [
-            { name: "Inter", data: fontDataRegular, weight: 400, style: "normal" },
-            { name: "Inter", data: fontDataBold, weight: 700, style: "normal" }
+            { name: "Inter", data: interBold, weight: 700, style: "normal" },
+            { name: "Source Serif 4", data: serifBold, weight: 700, style: "normal" },
         ],
     });
 
-    const resvg = new Resvg(svg);
-    const pngData = resvg.render();
-    return new Uint8Array(pngData.asPng());
+    return new Uint8Array(new Resvg(svg).render().asPng());
 }
