@@ -31,7 +31,7 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     },
     {
       label: 'Email',
-      href: 'mailto:davidrafalski99@gmail.com',
+      href: 'mailto:d.rafalski@ufl.edu',
       icon: 'email',
     },
     {
