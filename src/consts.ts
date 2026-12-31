@@ -1,18 +1,19 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Friedrich Nietzsche';
-export const SITE_DESCRIPTION = 'The academic portfolio of Friedrich Nietzsche.';
+export const SITE_TITLE = 'David Rafalski';
+export const SITE_DESCRIPTION = 'The academic portfolio of David Rafalski.';
 
-export const CV_URL = 'https://shravangoswami.com/resume.pdf';
+export const CV_URL = '';
 
 export const CONTACT = {
-  organization: 'Shravan Goswami',
+  organization: 'David Rafalski',
   addressLines: [
-    'Creator of Astro Scholar',
+    'Electrical Engineering',
+    'University of Florida',
   ],
   emails: [
-    'contact@shravangoswami.com',
+    'd.rafalski@ufl.edu',
   ],
 };
 
@@ -23,31 +24,28 @@ export const SOCIAL_LINKS: ReadonlyArray<{
   href: string;
   icon: SocialIcon;
 }> = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/shravanngoswamii/astro-scholar',
-    icon: 'github',
-  },
-  {
-    label: 'Email',
-    href: 'mailto:contact@shravangoswami.com',
-    icon: 'email',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/shravangoswami/',
-    icon: 'linkedin',
-  },
-  {
-    label: 'X',
-    href: 'https://x.com/shravangoswamii',
-    icon: 'twitter',
-  },
-];
+    {
+      label: 'GitHub',
+      href: 'https://github.com/david-raf',
+      icon: 'github',
+    },
+    {
+      label: 'Email',
+      href: 'mailto:davidrafalski99@gmail.com',
+      icon: 'email',
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/davidrafalski99/',
+      icon: 'linkedin',
+    },
+  ];
 
 export const FOOTER_CREDIT = {
   designerName: 'Shravan Goswami',
   designerUrl: 'https://shravangoswami.com',
+  editorName: 'David Rafalski',
+  editorUrl: 'https://github.com/david-raf',
   sourceLabel: 'Open Source',
   sourceUrl: 'https://github.com/shravanngoswamii/astro-scholar',
 };

@@ -17,6 +17,7 @@ const cvHref = CV_URL ? url(CV_URL) : null;
 <footer class="site-footer">
     <div class="footer-content">
         <div class="footer-col brand-col">
+            <img class="footer-logo" src={url('/logo.svg')} alt="" width="96" height="96" />
             <h3>{SITE_TITLE}</h3>
             <p>
                 {SITE_DESCRIPTION}
@@ -30,10 +31,10 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <h4>Quick Links</h4>
             <ul>
                 <li><a href={url('/')}>Home</a></li>
-                <li><a href={url('/publications')}>Publications</a></li>
+                <li><a href={url('/about')}>About</a></li>
+                <li><a href={url('/coursework')}>Relevant Coursework</a></li>
+                <li><a href={url('/research')}>Research</a></li>
                 <li><a href={url('/projects')}>Projects</a></li>
-                <li><a href={url('/team')}>Team</a></li>
-                <li><a href={url('/blog')}>News</a></li>
                 {cvHref && <li><a href={cvHref} target="_blank">Download CV</a></li>}
             </ul>
         </div>
@@ -91,7 +92,7 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         </div>
     </div>
     <div class="footer-credit">
-        Designed & Created by <a href={FOOTER_CREDIT.designerUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.designerName}</a> | <a href={FOOTER_CREDIT.sourceUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.sourceLabel}</a>
+        Designed & Created by <a href={FOOTER_CREDIT.designerUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.designerName}</a> | Edited by <a href={FOOTER_CREDIT.editorUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.editorName}</a> | Astro <a href={FOOTER_CREDIT.sourceUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.sourceLabel}</a>
     </div>
 </footer>
 
@@ -303,7 +304,12 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         margin: 0;
     }
     .footer-col ul li {
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.4rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    .footer-col p {
+        font-size: 0.95rem;
     }
     .footer-col a {
         color: var(--color-text-muted);
@@ -479,5 +485,12 @@ const cvHref = CV_URL ? url(CV_URL) : null;
     }
     .author-link.author-modal-trigger:hover {
         opacity: 0.8;
+    }
+    .footer-logo {
+        display: inline-block;
+        margin-bottom: 0.75rem;
+    }
+    .brand-col h3 {
+        margin-top: 0;
     }
 </style>

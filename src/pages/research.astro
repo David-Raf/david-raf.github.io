@@ -1,0 +1,22 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`Research | ${SITE_TITLE}`} description="Research" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>Research</h1>
+      <h3>COURSE 1234: Course Name</h3>
+      <p>Fall 2026. What you learned, or a project you made.</p>
+    </main>
+    <Footer />
+  </body>
+</html>
