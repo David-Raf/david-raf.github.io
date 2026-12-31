@@ -3,20 +3,270 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
+
+// ---------------- EDIT YOUR CONTENT HERE ----------------
+// Anything left as '' stays hidden on the page.
+// If your text has an apostrophe, use "double quotes" around it.
+
+// Text under the page title
+const intro = '';
+
+// Courses from this semester show in blue. Change it each semester.
+const CURRENT = 'Spring 2027';
+
+// Each class can have:
+//   note    - one short line, always visible under the name
+//   did     - what you built, measured or wrote        (in the dropdown)
+//   learned - the main ideas or skills you took away   (in the dropdown)
+//   tools   - software and equipment you used          (in the dropdown)
+//   link    - address of a related project or journal entry (in the dropdown)
+// The arrow and dropdown only appear once did, learned, tools or link has text.
+// To add a class, copy a whole { ... }, block. "about" is optional text under a section heading.
+interface Course { code: string; name: string; term: string; note?: string; did?: string; learned?: string; tools?: string; link?: string }
+interface Group { title: string; about: string; courses: Course[] }
+
+const groups: Group[] = [
+  {
+    title: 'Electrical Engineering',
+    about: '',
+    courses: [
+      { code: 'EEL 3472', name: 'Fundamentals of Electromagnetic Fields', term: 'Spring 2027',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3701C', name: 'Digital Logic and Computer Systems', term: 'Spring 2027',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3850', name: 'Data Science for ECE', term: 'Spring 2027',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 4930', name: 'Special Topics: Data Measurement and Analysis', term: 'Spring 2027',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEE 3308C', name: 'Electronic Circuits 1', term: 'Fall 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3112', name: 'Circuits 2', term: 'Fall 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3135', name: 'Signals and Systems', term: 'Fall 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3008', name: 'Physics of Electrical Engineering', term: 'Fall 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3111C', name: 'Circuits 1', term: 'Spring 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'EEL 3000', name: 'Introduction to Electrical Engineering', term: 'Spring 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+    ],
+  },
+  {
+    title: 'Mathematics',
+    about: '',
+    courses: [
+      { code: 'MAS 4105', name: 'Linear Algebra', term: 'Spring 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'MAP 2302', name: 'Elementary Differential Equations', term: 'Spring 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'MAC 3474', name: 'Honors Calculus 3', term: 'Fall 2025',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'COT 3100', name: 'Discrete Structures', term: 'Fall 2025',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+    ],
+  },
+  {
+    title: 'Research',
+    about: '',
+    courses: [
+      { code: 'BCN 4905', name: 'CURE: Studies in Construction Systems', term: 'Spring 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'HUM 2930', name: 'Research and Creativity', term: 'Fall 2025',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+    ],
+  },
+  {
+    title: 'Programming and Communication',
+    about: '',
+    courses: [
+      { code: 'ENC 3246', name: 'Professional Communication for Engineers', term: 'Summer 2026',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+      { code: 'COP 3504C', name: 'Advanced Programming Fundamentals (Honors)', term: 'Fall 2025',
+        note: '',
+        did: '',
+        learned: '',
+        tools: '',
+        link: '' },
+    ],
+  },
+  {
+    title: 'Planned Coursework',
+    about: '',
+    courses: [
+      { code: 'EEE 4375', name: 'Intro to RF Circuits', term: '', note: '' },
+      { code: 'EEE 4306', name: 'Electronic Circuits 2', term: '', note: '' },
+      { code: 'EEL 4473', name: 'Electromagnetic Field Theory and Applications I', term: '', note: '' },
+      { code: 'EEL 6487', name: 'Electromagnetic Field Theory and Applications II', term: '', note: '' },
+      { code: 'EEL 4514C', name: 'Communication Systems and Components', term: '', note: '' },
+      { code: 'EEL 4516', name: 'Noise in Devices and Communication Systems', term: '', note: '' },
+    ],
+  },
+  {
+    title: 'High School Coursework',
+    about: '',
+    courses: [
+      { code: '', name: 'AP Calculus BC', term: '5', note: '' },
+      { code: '', name: 'AP Computer Science Principles', term: '5', note: '' },
+      { code: '', name: 'AP Computer Science A', term: '5', note: '' },
+      { code: '', name: 'AP Physics 1', term: '5', note: '' },
+      { code: '', name: 'AP Physics 2', term: '5', note: '' },
+      { code: '', name: 'AP Physics C: Mechanics', term: '5', note: '' },
+      { code: '', name: 'AP Physics C: Electricity and Magnetism', term: '5', note: '' },
+      { code: '', name: 'AICE Chemistry', term: 'A*', note: '' },
+    ],
+  },
+];
+// ---------------- END OF CONTENT ----------------
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={`Relevant Coursework | ${SITE_TITLE}`} description="Relevant coursework" />
+    <BaseHead title={`Relevant Coursework | ${SITE_TITLE}`} description="Relevant coursework of David Rafalski at the University of Florida." />
   </head>
   <body>
     <Header />
     <main>
       <h1>Relevant Coursework</h1>
-      <h3>COURSE 1234: Course Name</h3>
-      <p>Fall 2026. What you learned, or a project you made.</p>
+      {intro && <p class="intro">{intro}</p>}
+
+      {groups.map((group) => (
+        <section class="group">
+          <h2>{group.title}</h2>
+          {group.about && <p>{group.about}</p>}
+          <ul class="courses">
+            {group.courses.map((course) => {
+              const hasMore = course.did || course.learned || course.tools || course.link;
+              const Wrap = hasMore ? 'details' : 'div';
+              const Row = hasMore ? 'summary' : 'div';
+              return (
+                <li>
+                  <Wrap>
+                    <Row class="row">
+                      {course.code && <span class="code">{course.code}</span>}
+                      <span class="info">
+                        <span class="name">{course.name}</span>
+                        {course.note && <span class="note">{course.note}</span>}
+                      </span>
+                      {course.term && <span class:list={['term', { current: course.term === CURRENT }]}>{course.term}</span>}
+                      <span class:list={['arrow', { show: hasMore }]} aria-hidden="true"></span>
+                    </Row>
+                    {hasMore && (
+                      <dl class="more">
+                        {course.did && <><dt>What I did</dt><dd>{course.did}</dd></>}
+                        {course.learned && <><dt>What I learned</dt><dd>{course.learned}</dd></>}
+                        {course.tools && <><dt>Tools</dt><dd>{course.tools}</dd></>}
+                        {course.link && <><dt>More</dt><dd><a href={course.link}>See related work &rarr;</a></dd></>}
+                      </dl>
+                    )}
+                  </Wrap>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </main>
     <Footer />
   </body>
 </html>
+
+<style>
+  .intro { margin-bottom: 0.25rem; }
+  .group { margin-top: 3rem; }
+  .courses { list-style: none; padding: 0; margin: 0; }
+  .courses li { margin: 0; border-bottom: 1px solid var(--color-border); }
+  .courses li:last-child { border-bottom: none; }
+  .row { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.8rem 0; }
+  summary.row { cursor: pointer; list-style: none; }
+  summary.row::-webkit-details-marker { display: none; }
+  summary.row:hover .name { color: var(--color-accent); }
+  .code { flex: 0 0 6.5rem; font-size: 0.9rem; color: var(--color-text-muted); }
+  .info { flex: 1; }
+  .name { font-weight: 600; color: var(--color-text-main); transition: color 0.2s; }
+  .note { display: block; margin-top: 0.25rem; font-size: 0.95rem; line-height: 1.55; color: var(--color-text-muted); }
+  .term { flex: none; font-size: 0.9rem; color: var(--color-text-muted); }
+  .term.current { color: var(--color-accent); font-weight: 600; }
+  .arrow { flex: none; box-sizing: border-box; width: 0.6rem; height: 0.6rem; }
+  .arrow.show { border-right: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent); transform: translateY(-0.2rem) rotate(45deg); transition: transform 0.2s; }
+  details[open] .arrow.show { transform: rotate(225deg); }
+  .more { margin: 0 1.75rem 1.25rem 7.75rem; padding-left: 1rem; border-left: 2px solid var(--color-accent); font-size: 0.95rem; line-height: 1.6; }
+  .more dt { font-weight: 600; color: var(--color-text-main); }
+  .more dd { margin: 0 0 0.75rem; color: var(--color-text-muted); }
+  .more dd:last-child { margin-bottom: 0; }
+  @media (max-width: 600px) {
+    .row { flex-wrap: wrap; gap: 0.1rem 0.75rem; }
+    .code { flex: 1; }
+    .code ~ .info { flex: 1 0 100%; order: 3; }
+    .more { margin-left: 0; margin-right: 0; }
+  }
+</style>

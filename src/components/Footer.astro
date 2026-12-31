@@ -32,9 +32,10 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <ul>
                 <li><a href={url('/')}>Home</a></li>
                 <li><a href={url('/about')}>About</a></li>
-                <li><a href={url('/coursework')}>Relevant Coursework</a></li>
                 <li><a href={url('/research')}>Research</a></li>
+                <li><a href={url('/experience')}>Experience</a></li>
                 <li><a href={url('/projects')}>Projects</a></li>
+                <li><a href={url('/coursework')}>Relevant Coursework</a></li>
                 {cvHref && <li><a href={cvHref} target="_blank">Download CV</a></li>}
             </ul>
         </div>
@@ -487,8 +488,8 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         opacity: 0.8;
     }
     .footer-logo {
-        display: inline-block;
-        margin-bottom: 0.75rem;
+    display: inline-block;
+    margin-bottom: 0.75rem;
     }
     .brand-col h3 {
         margin-top: 0;

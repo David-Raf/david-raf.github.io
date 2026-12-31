@@ -1,0 +1,80 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+
+// ---------------- EDIT YOUR CONTENT HERE ----------------
+// Anything left as '' stays hidden on the page.
+// If your text has an apostrophe, use "double quotes" around it.
+// place = organization or course, term = dates, note = your description
+
+// Text under the page title
+const intro = '';
+
+const groups = [
+  {
+    title: 'Teaching',
+    about: '',
+    items: [
+      { name: 'Teaching Assistant, Circuits 2', place: 'EEL 3112', term: 'Spring 2027', note: '' },
+      { name: 'Lab Teaching Assistant, Circuits 1', place: 'EEL 3111C', term: 'Fall 2026', note: '' },
+    ],
+  },
+  {
+    title: 'Mentoring and Leadership',
+    about: '',
+    items: [
+      { name: 'URSP Mentor', place: '', term: '', note: '' },
+      { name: 'Honors Retreat SOFA', place: '', term: '', note: '' },
+    ],
+  },
+];
+// ---------------- END OF CONTENT ----------------
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`Experience | ${SITE_TITLE}`} description="Experience of David Rafalski at the University of Florida." />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>Experience</h1>
+      {intro && <p class="intro">{intro}</p>}
+
+      {groups.map((group) => (
+        <section class="group">
+          <h2>{group.title}</h2>
+          {group.about && <p>{group.about}</p>}
+          <ul class="entries">
+            {group.items.map((item) => (
+              <li>
+                <div class="top">
+                  <span class="name">{item.name}</span>
+                  {item.term && <span class="term">{item.term}</span>}
+                </div>
+                {item.place && <p class="place">{item.place}</p>}
+                {item.note && <p class="note">{item.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .group { margin-top: 2.5rem; }
+  .entries { list-style: none; padding: 0; margin: 0; }
+  .entries li { padding: 1rem 0; margin: 0; border-bottom: 1px solid var(--color-border); }
+  .entries li:last-child { border-bottom: none; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .name { font-weight: 600; font-size: 1.05rem; color: var(--color-text-main); }
+  .term { flex: none; font-size: 0.9rem; color: var(--color-accent); font-weight: 600; }
+  .place { margin: 0.1rem 0 0; font-size: 0.9rem; color: var(--color-text-muted); }
+  .note { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--color-text-muted); }
+</style>

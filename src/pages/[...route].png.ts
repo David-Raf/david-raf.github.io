@@ -14,6 +14,7 @@ export async function getStaticPaths() {
         { params: { route: 'coursework' }, props: { title: 'Relevant Coursework', subtitle: SITE_TITLE } },
         { params: { route: 'research' }, props: { title: 'Research', subtitle: SITE_TITLE } },
         { params: { route: 'projects' }, props: { title: 'Projects', subtitle: SITE_TITLE } },
+        { params: { route: 'experience' }, props: { title: 'Experience', subtitle: SITE_TITLE } },
         { params: { route: 'photos' }, props: { title: 'Photos', subtitle: SITE_TITLE } },
         { params: { route: 'blog' }, props: { title: 'Journal', subtitle: SITE_TITLE } },
     ];
