@@ -4,7 +4,7 @@
 export const SITE_TITLE = 'David Rafalski';
 export const SITE_DESCRIPTION = 'The academic portfolio of David Rafalski.';
 
-export const CV_URL = '';
+export const CV_URL = '/files/David-Rafalski-Resume.pdf';
 
 export const CONTACT = {
   organization: 'David Rafalski',

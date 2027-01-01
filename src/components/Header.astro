@@ -15,10 +15,10 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <HeaderLink href={url('/research')}>Research</HeaderLink>
             <HeaderLink href={url('/experience')}>Experience</HeaderLink>
             <HeaderLink href={url('/projects')}>Projects</HeaderLink>
-            <HeaderLink href={url('/coursework')}>Relevant Coursework</HeaderLink>
+            <HeaderLink href={url('/coursework')}>Coursework</HeaderLink>
             <HeaderLink href={url('/blog')}>Journal</HeaderLink>
             <HeaderLink href={url('/photos')}>Photos</HeaderLink>
-            {cvHref && <HeaderLink href={cvHref} target="_blank">CV</HeaderLink>}
+            {cvHref && <HeaderLink href={cvHref} target="_blank">Resume</HeaderLink>}
 		</div>
 
         <div class="header-actions">
@@ -48,10 +48,10 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         <a href={url('/research')}>Research</a>
         <a href={url('/experience')}>Experience</a>
         <a href={url('/projects')}>Projects</a>
-        <a href={url('/coursework')}>Relevant Coursework</a>
+        <a href={url('/coursework')}>Coursework</a>
         <a href={url('/blog')}>Journal</a>
         <a href={url('/photos')}>Photos</a>
-        {cvHref && <a href={cvHref} target="_blank">CV</a>}
+        {cvHref && <a href={cvHref} target="_blank">Resume</a>}
     </div>
 </header>
 

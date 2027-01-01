@@ -21,6 +21,9 @@ const CURRENT = 'Spring 2027';
 //   tools   - software and equipment you used          (in the dropdown)
 //   link    - address of a related project or journal entry (in the dropdown)
 // The arrow and dropdown only appear once did, learned, tools or link has text.
+// Sections listed here start closed. All others start open. Names must match the titles below.
+const CLOSED = ['Planned Coursework', 'High School Coursework'];
+
 // To add a class, copy a whole { ... }, block. "about" is optional text under a section heading.
 interface Course { code: string; name: string; term: string; note?: string; did?: string; learned?: string; tools?: string; link?: string }
 interface Group { title: string; about: string; courses: Course[] }
@@ -32,7 +35,7 @@ const groups: Group[] = [
     courses: [
       { code: 'EEL 3472', name: 'Fundamentals of Electromagnetic Fields', term: 'Spring 2027',
         note: '',
-        did: '',
+        did: 'lebron',
         learned: '',
         tools: '',
         link: '' },
@@ -172,16 +175,16 @@ const groups: Group[] = [
   },
   {
     title: 'High School Coursework',
-    about: '',
+    about: 'Scored 5 on all AP exams.',
     courses: [
-      { code: '', name: 'AP Calculus BC', term: '5', note: '' },
-      { code: '', name: 'AP Computer Science Principles', term: '5', note: '' },
-      { code: '', name: 'AP Computer Science A', term: '5', note: '' },
-      { code: '', name: 'AP Physics 1', term: '5', note: '' },
-      { code: '', name: 'AP Physics 2', term: '5', note: '' },
-      { code: '', name: 'AP Physics C: Mechanics', term: '5', note: '' },
-      { code: '', name: 'AP Physics C: Electricity and Magnetism', term: '5', note: '' },
-      { code: '', name: 'AICE Chemistry', term: 'A*', note: '' },
+      { code: 'AP', name: 'Physics C: Electricity and Magnetism', term: '' },
+      { code: 'AP', name: 'Physics C: Mechanics', term: '' },
+      { code: 'AP', name: 'Calculus BC', term: '' },
+      { code: 'AP', name: 'Physics 2', term: '' },
+      { code: 'AP', name: 'Physics 1', term: '' },
+      { code: 'AP', name: 'Computer Science A', term: '' },
+      { code: 'AP', name: 'Computer Science Principles', term: '' },
+      { code: 'AICE', name: 'Chemistry', term: '', note: 'Grade: A*' },
     ],
   },
 ];
@@ -200,8 +203,8 @@ const groups: Group[] = [
       {intro && <p class="intro">{intro}</p>}
 
       {groups.map((group) => (
-        <section class="group">
-          <h2>{group.title}</h2>
+        <details class="group" open={!CLOSED.includes(group.title)}>
+          <summary class="group-title"><h2>{group.title}</h2><span class="arrow" aria-hidden="true"></span></summary>
           {group.about && <p>{group.about}</p>}
           <ul class="courses">
             {group.courses.map((course) => {
@@ -214,11 +217,10 @@ const groups: Group[] = [
                     <Row class="row">
                       {course.code && <span class="code">{course.code}</span>}
                       <span class="info">
-                        <span class="name">{course.name}</span>
+                        <span class="name">{course.name}{hasMore && <span class="arrow" aria-hidden="true"></span>}</span>
                         {course.note && <span class="note">{course.note}</span>}
                       </span>
                       {course.term && <span class:list={['term', { current: course.term === CURRENT }]}>{course.term}</span>}
-                      <span class:list={['arrow', { show: hasMore }]} aria-hidden="true"></span>
                     </Row>
                     {hasMore && (
                       <dl class="more">
@@ -233,7 +235,7 @@ const groups: Group[] = [
               );
             })}
           </ul>
-        </section>
+        </details>
       ))}
     </main>
     <Footer />
@@ -243,23 +245,24 @@ const groups: Group[] = [
 <style>
   .intro { margin-bottom: 0.25rem; }
   .group { margin-top: 3rem; }
+  .group-title { display: flex; align-items: center; gap: 1rem; cursor: pointer; list-style: none; margin-bottom: 1rem; }
+  .group-title::-webkit-details-marker { display: none; }
+  .group-title h2 { margin: 0; }
   .courses { list-style: none; padding: 0; margin: 0; }
   .courses li { margin: 0; border-bottom: 1px solid var(--color-border); }
   .courses li:last-child { border-bottom: none; }
   .row { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.8rem 0; }
   summary.row { cursor: pointer; list-style: none; }
   summary.row::-webkit-details-marker { display: none; }
-  summary.row:hover .name { color: var(--color-accent); }
   .code { flex: 0 0 6.5rem; font-size: 0.9rem; color: var(--color-text-muted); }
   .info { flex: 1; }
   .name { font-weight: 600; color: var(--color-text-main); transition: color 0.2s; }
   .note { display: block; margin-top: 0.25rem; font-size: 0.95rem; line-height: 1.55; color: var(--color-text-muted); }
   .term { flex: none; font-size: 0.9rem; color: var(--color-text-muted); }
   .term.current { color: var(--color-accent); font-weight: 600; }
-  .arrow { flex: none; box-sizing: border-box; width: 0.6rem; height: 0.6rem; }
-  .arrow.show { border-right: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent); transform: translateY(-0.2rem) rotate(45deg); transition: transform 0.2s; }
-  details[open] .arrow.show { transform: rotate(225deg); }
-  .more { margin: 0 1.75rem 1.25rem 7.75rem; padding-left: 1rem; border-left: 2px solid var(--color-accent); font-size: 0.95rem; line-height: 1.6; }
+  .arrow { display: inline-block; flex: none; box-sizing: border-box; width: 0.65rem; height: 0.65rem; border-right: 2px solid var(--color-text-muted); border-bottom: 2px solid var(--color-text-muted); transform: rotate(-45deg); transition: transform 0.2s, border-color 0.2s; }  .name .arrow { margin-left: 0.75rem; vertical-align: 0.05rem; }
+  details[open] > summary .arrow { transform: translateY(-0.15rem) rotate(45deg); }
+  .more { margin: 0 0 1.25rem 7.75rem; padding-left: 1rem; border-left: 2px solid var(--color-accent); font-size: 0.95rem; line-height: 1.6; }
   .more dt { font-weight: 600; color: var(--color-text-main); }
   .more dd { margin: 0 0 0.75rem; color: var(--color-text-muted); }
   .more dd:last-child { margin-bottom: 0; }
