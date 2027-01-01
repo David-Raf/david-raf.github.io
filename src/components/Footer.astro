@@ -284,7 +284,7 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         max-width: var(--max-width);
         margin: 0 auto;
         display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
+        grid-template-columns: 1fr auto auto auto;
         gap: 3rem;
     }
     .footer-col h3 {
@@ -351,7 +351,8 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         color: var(--color-accent);
         transform: translateY(-2px);
     }
-
+    
+    .footer-col ul, address, .footer-col .btn { white-space: nowrap; }
 	@media (max-width: 900px) {
 		.footer-content {
             grid-template-columns: 1fr 1fr;
